@@ -6,7 +6,6 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://guilitkaludevi-creator.github.io https://www.data.gouv.fr https://base-donnees-publique.medicaments.gouv.fr; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>BDPM Open API — Hub Médicaments France (Etalab)</title>
-  <link rel="stylesheet" href="./client/glassy-sidebar.css" />
   <style>
     :root { color-scheme: light; }
     * { box-sizing: border-box; }
@@ -18,7 +17,7 @@
                   radial-gradient(900px 500px at 95% 0%, #dcfce7 0%, transparent 55%),
                   #f8fafc;
       color: #0f172a;
-      padding: 28px 20px 60px 88px;
+      padding: 28px 20px 60px;
     }
     @media (max-width: 720px) { body { padding: 18px 14px 86px; } }
     .container { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
@@ -71,36 +70,12 @@
         <li><code>./search-index.json</code> — Index compact de recherche instantanée (nom, CIS, CIP13, substances)</li>
         <li><code>./by-cis/{cis[-2:]}.json</code> — Fiches complètes (présentations, composition, génériques, CPD, alertes ANSM, RCP &amp; Notice)</li>
         <li><code>./by-cip/{cip[-2:]}.json</code> — Résolution rapide CIP7 / CIP13 → CIS</li>
-        <li><code>./client/bdpm-client.js</code>, <code>./client/app-resilience.js</code>, <code>./client/glassy-sidebar.css</code>, <code>./client/glassy-sidebar.js</code></li>
+        <li><code>./client/bdpm-client.js</code>, <code>./client/app-resilience.js</code></li>
       </ul>
     </section>
   </main>
 
   <script src="./client/app-resilience.js"></script>
   <script src="./client/bdpm-client.js"></script>
-  <script src="./client/glassy-sidebar.js"></script>
-  <script>
-    (function () {
-      const client = window.BDPMClient.createClient(".");
-      client.getMeta().then((m) => {
-        document.getElementById("st-spec").textContent = Number(m.totalSpecialites || 0).toLocaleString("fr-FR");
-        document.getElementById("st-pres").textContent = Number(m.totalPresentations || 0).toLocaleString("fr-FR");
-        document.getElementById("st-gen").textContent = Number(m.totalGenericsGroups || 0).toLocaleString("fr-FR");
-        document.getElementById("st-sync").textContent = m.lastSyncAt ? new Date(m.lastSyncAt).toLocaleDateString("fr-FR") : "—";
-      }).catch(() => {});
-      client.mountBdpmWidget(document.getElementById("bdpm-mount"), { initialQuery: "DOLIPRANE" });
-      window.GlassySidebar.init({
-        title: "BDPM Hub",
-        subtitle: "Open Data Etalab",
-        initials: "RX",
-        items: [
-          { icon: "📊", label: "Vue d'ensemble", selector: "#overview" },
-          { icon: "💊", label: "Recherche BDPM", selector: "#explorer", accent: true },
-          { icon: "🔌", label: "Endpoints JSON", selector: "#endpoints" },
-          { icon: "🌐", label: "Portail ANSM", href: "https://base-donnees-publique.medicaments.gouv.fr/", external: true },
-        ],
-      });
-    })();
-  </script>
 </body>
 </html>
