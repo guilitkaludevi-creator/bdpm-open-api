@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://guilitkaludevi-creator.github.io https://www.data.gouv.fr https://base-donnees-publique.medicaments.gouv.fr; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>BDPM Open API — Hub Médicaments France (Etalab)</title>
+  <link rel="stylesheet" href="./client/glassy-sidebar.css" />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #e0f2fe 0%, transparent 55%),
+                  radial-gradient(900px 500px at 95% 0%, #dcfce7 0%, transparent 55%),
+                  #f8fafc;
+      color: #0f172a;
+      padding: 28px 20px 60px 88px;
+    }
+    @media (max-width: 720px) { body { padding: 18px 14px 86px; } }
+    .container { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 44px -20px rgba(15, 23, 42, 0.2);
+      backdrop-filter: blur(18px);
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.02em; }
+    p.lead { margin: 0; color: #475569; font-size: 14.5px; line-height: 1.5; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat { background: #f1f5f9; border-radius: 14px; padding: 11px 13px; }
+    .stat strong { display: block; font-size: 20px; letter-spacing: -0.02em; }
+    .stat span { font-size: 11.5px; color: #475569; }
+    code { background: #e2e8f0; padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+    ul.ep { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.8; }
+    a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card" id="overview">
+      <h1>BDPM Open API — Hub Médicaments Officiel</h1>
+      <p class="lead">
+        Synchronisation quotidienne automatique des fichiers TSV officiels de la
+        <a href="https://base-donnees-publique.medicaments.gouv.fr/" target="_blank" rel="noopener noreferrer">Base de Données Publique des Médicaments (BDPM)</a>
+        croisés avec <a href="https://www.data.gouv.fr/fr/datasets/base-de-donnees-publique-des-medicaments-base-officielle/" target="_blank" rel="noopener noreferrer">data.gouv.fr</a>,
+        sans altération des données, sous <strong>Licence Ouverte 2.0 / Etalab</strong>.
+      </p>
+      <div class="stats" id="stats">
+        <div class="stat"><strong id="st-spec">—</strong><span>Spécialités (CIS)</span></div>
+        <div class="stat"><strong id="st-pres">—</strong><span>Présentations (CIP)</span></div>
+        <div class="stat"><strong id="st-gen">—</strong><span>Groupes génériques</span></div>
+        <div class="stat"><strong id="st-sync">—</strong><span>Dernière synchronisation</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="explorer">
+      <div id="bdpm-mount"></div>
+    </section>
+
+    <section class="card" id="endpoints">
+      <h2 style="margin:0 0 8px;font-size:17px">Endpoints JSON statiques &amp; Kit partagé</h2>
+      <ul class="ep">
+        <li><code>./health.json</code> — Vérification de santé et métriques de synchronisation</li>
+        <li><code>./meta.json</code> — Métadonnées complètes, empreintes SHA-256 et attribution Etalab</li>
+        <li><code>./search-index.json</code> — Index compact de recherche instantanée (nom, CIS, CIP13, substances)</li>
+        <li><code>./by-cis/{cis[-2:]}.json</code> — Fiches complètes (présentations, composition, génériques, CPD, alertes ANSM, RCP &amp; Notice)</li>
+        <li><code>./by-cip/{cip[-2:]}.json</code> — Résolution rapide CIP7 / CIP13 → CIS</li>
+        <li><code>./client/bdpm-client.js</code>, <code>./client/app-resilience.js</code>, <code>./client/glassy-sidebar.css</code>, <code>./client/glassy-sidebar.js</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="./client/app-resilience.js"></script>
+  <script src="./client/bdpm-client.js"></script>
+  <script src="./client/glassy-sidebar.js"></script>
+  <script>
+    (function () {
+      const client = window.BDPMClient.createClient(".");
+      client.getMeta().then((m) => {
+        document.getElementById("st-spec").textContent = Number(m.totalSpecialites || 0).toLocaleString("fr-FR");
+        document.getElementById("st-pres").textContent = Number(m.totalPresentations || 0).toLocaleString("fr-FR");
+        document.getElementById("st-gen").textContent = Number(m.totalGenericsGroups || 0).toLocaleString("fr-FR");
+        document.getElementById("st-sync").textContent = m.lastSyncAt ? new Date(m.lastSyncAt).toLocaleDateString("fr-FR") : "—";
+      }).catch(() => {});
+      client.mountBdpmWidget(document.getElementById("bdpm-mount"), { initialQuery: "DOLIPRANE" });
+      window.GlassySidebar.init({
+        title: "BDPM Hub",
+        subtitle: "Open Data Etalab",
+        initials: "RX",
+        items: [
+          { icon: "📊", label: "Vue d'ensemble", selector: "#overview" },
+          { icon: "💊", label: "Recherche BDPM", selector: "#explorer", accent: true },
+          { icon: "🔌", label: "Endpoints JSON", selector: "#endpoints" },
+          { icon: "🌐", label: "Portail ANSM", href: "https://base-donnees-publique.medicaments.gouv.fr/", external: true },
+        ],
+      });
+    })();
+  </script>
+</body>
+</html>

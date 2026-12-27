@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "lastSyncAt": "2026-12-27T11:05:47.641Z",
+  "datasetDataGouvUpdatedAt": "2025-09-25T14:06:34.934000+00:00",
+  "sourceFingerprint": "ca2ea8404e77d0f08bf486861effe5ae7a7f935198136b3a9b4c61f49dfe03b2",
+  "totalSpecialites": 15884,
+  "totalPresentations": 20923,
+  "totalGenericsGroups": 1700,
+  "totalImportantInfos": 707,
+  "license": {
+    "name": "Licence Ouverte / Open Licence version 2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "attribution": "Source : Base de Données Publique des Médicaments (BDPM) — ANSM / HAS / UNCAM — data.gouv.fr",
+    "datasetUrl": "https://www.data.gouv.fr/fr/datasets/base-de-donnees-publique-des-medicaments-base-officielle/",
+    "portalUrl": "https://base-donnees-publique.medicaments.gouv.fr/",
+    "unaltered": true
+  },
+  "endpoints": {
+    "meta": "./meta.json",
+    "health": "./health.json",
+    "searchIndex": "./search-index.json",
+    "byCis": "./by-cis/{cis[-2:]}.json",
+    "byCip": "./by-cip/{cip[-2:]}.json",
+    "rcpPattern": "https://base-donnees-publique.medicaments.gouv.fr/affichageDoc.php?specid={cis}&typedoc=R",
+    "noticePattern": "https://base-donnees-publique.medicaments.gouv.fr/affichageDoc.php?specid={cis}&typedoc=N"
+  },
+  "sources": [
+    {
+      "key": "specialites",
+      "file": "CIS_bdpm.txt",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_bdpm.txt",
+      "encoding": "windows-1252",
+      "bytes": 3174121,
+      "sha256": "2e520bd856ff7bc849028ef8f6248b1fc9414d01cd97efced58f659a234b9904"
+    },
+    {
+      "key": "presentations",
+      "file": "CIS_CIP_bdpm.txt",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_bdpm.txt",
+      "encoding": "utf-8",
+      "bytes": 4155624,
+      "sha256": "9466ffd6f0d590046c572350d93d3c4aab0cd8278bf6e24b65f819be4a85d37a"
+    },
+    {
+      "key": "compositions",
+      "file": "CIS_COMPO_bdpm.txt",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_COMPO_bdpm.txt",
+      "encoding": "windows-1252",
+      "bytes": 2724516,
+      "sha256": "0a8552de090d38f989d2858f263b2b45e0c364c7502021dce1ee171781fa064e"
+    },
+    {
+      "key": "generiques",
+      "file": "CIS_GENER_bdpm.txt",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_GENER_bdpm.txt",
+      "encoding": "windows-1252",
+      "bytes": 1218695,
+      "sha256": "1f88d13e78738ee61d0c82fa8fdca0aae5dd624f80d834a2f4330cd0e522e541"
+    },
+    {
+      "key": "cpd",
+      "file": "CIS_CPD_bdpm.txt",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CPD_bdpm.txt",
+      "encoding": "windows-1252",
+      "bytes": 1339525,
+      "sha256": "d485ded0bc0c91ce32bbb2556bcd1edf7649947b497d82e2d92fb319ceee3360"
+    },
+    {
+      "key": "dispoSpec",
+      "file": "CIS_CIP_Dispo_Spec.txt",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_Dispo_Spec.txt",
+      "encoding": "windows-1252",
+      "bytes": 159228,
+      "sha256": "a8f406d372a759e443018a6fc96dbd8b2aa54a572a04adae726f315d4ed58c84"
+    },
+    {
+      "key": "mitm",
+      "file": "CIS_MITM.txt",
+      "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_MITM.txt",
+      "encoding": "windows-1252",
+      "bytes": 1618769,
+      "sha256": "300f24c39e84466c617eedce9edfd491870259fd5abd2092b3f8296a3b6245fa"
+    }
+  ]
+}
