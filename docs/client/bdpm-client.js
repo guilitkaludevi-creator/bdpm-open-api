@@ -9,7 +9,7 @@
   const DEFAULT_BASE_URL = "https://guilitkaludevi-creator.github.io/bdpm-open-api";
   const CACHE_KEY_PREFIX = "bdpm_v1_";
   const LICENSE_TEXT =
-    "Source : Base de Données Publique des Médicaments (BDPM) — ANSM / HAS / UNCAM — data.gouv.fr · Licence Ouverte 2.0 (Etalab) — données officielles non altérées.";
+    "Source : Base de Données Publique des Médicaments (BDPM) — ANSM / HAS / UNCAM — data.gouv.fr · Licence Ouverte 2.0 (Etalab) — données officielles non altérées. Outil d'information documentaire : ne constitue ni un LAP (aide à la prescription), ni un LAD (aide à la dispensation), ni un dispositif médical.";
   const LICENSE_URL = "https://www.etalab.gouv.fr/licence-ouverte-open-licence/";
   const EMPTY_VALUE = "Non renseigné dans la BDPM";
 
