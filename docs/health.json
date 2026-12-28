@@ -1,14 +1,14 @@
 {
   "status": "ok",
-  "lastSyncAt": "2026-12-27T11:05:47.641Z",
+  "lastSyncAt": "2026-12-28T13:44:59.141Z",
   "unchanged": false,
-  "sourceFingerprint": "ca2ea8404e77d0f08bf486861effe5ae7a7f935198136b3a9b4c61f49dfe03b2",
+  "sourceFingerprint": "28b735df1c1948ca1993f56f0e133c33c59ac7d7794aa66e7f3bfa1baa4828d6",
   "totalSpecialites": 15884,
-  "totalPresentations": 20923,
+  "totalPresentations": 20922,
   "totalGenericsGroups": 1700,
   "totalImportantInfos": 707,
   "metrics": {
-    "syncDurationMs": 921,
+    "syncDurationMs": 4120,
     "filesDownloaded": 7,
     "errors": 0,
     "mojibakeCount": 0
