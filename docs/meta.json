@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastSyncAt": "2026-12-29T13:10:59.064Z",
+  "lastSyncAt": "2026-12-30T12:22:08.715Z",
   "datasetDataGouvUpdatedAt": "2025-09-25T14:06:34.934000+00:00",
-  "sourceFingerprint": "2fbd6959ab8e8ccccf41f6551a48c0a49a29b825d99bd2cafdc3f6b0158fff76",
+  "sourceFingerprint": "f9f72f284f66c0b2275275c1f127507004708c6cf5a94b7ea9cc4ca6786fe0f7",
   "totalSpecialites": 15884,
-  "totalPresentations": 20920,
+  "totalPresentations": 20917,
   "totalGenericsGroups": 1700,
   "totalImportantInfos": 707,
   "license": {
@@ -38,8 +38,8 @@
       "file": "CIS_CIP_bdpm.txt",
       "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_bdpm.txt",
       "encoding": "utf-8",
-      "bytes": 4155063,
-      "sha256": "0a18e9aabf7879920bd6a0c8fbf97dcdd1bd3ff12f03f215f239d185b0b615e1"
+      "bytes": 4154468,
+      "sha256": "38c55f40662870f524f2810a6e59c05a4a2e3f750a39346c9a56096aca1eefa3"
     },
     {
       "key": "compositions",
