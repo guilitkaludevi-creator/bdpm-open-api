@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "lastSyncAt": "2026-12-30T12:22:08.715Z",
+  "lastSyncAt": "2026-12-31T12:46:09.478Z",
   "datasetDataGouvUpdatedAt": "2025-09-25T14:06:34.934000+00:00",
-  "sourceFingerprint": "f9f72f284f66c0b2275275c1f127507004708c6cf5a94b7ea9cc4ca6786fe0f7",
+  "sourceFingerprint": "d03db8a7351624a04891db83cd774ea7ad5d060820ba6d7b062385193a2f5f28",
   "totalSpecialites": 15884,
-  "totalPresentations": 20917,
+  "totalPresentations": 20898,
   "totalGenericsGroups": 1700,
-  "totalImportantInfos": 707,
+  "totalImportantInfos": 701,
   "license": {
     "name": "Licence Ouverte / Open Licence version 2.0 (Etalab)",
     "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
@@ -38,8 +38,8 @@
       "file": "CIS_CIP_bdpm.txt",
       "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_bdpm.txt",
       "encoding": "utf-8",
-      "bytes": 4154468,
-      "sha256": "38c55f40662870f524f2810a6e59c05a4a2e3f750a39346c9a56096aca1eefa3"
+      "bytes": 4150724,
+      "sha256": "b0844239891298b13267607a8ea87a027690d7416779d6efd892a2785182cb2a"
     },
     {
       "key": "compositions",
@@ -70,8 +70,8 @@
       "file": "CIS_CIP_Dispo_Spec.txt",
       "url": "https://base-donnees-publique.medicaments.gouv.fr/download/file/CIS_CIP_Dispo_Spec.txt",
       "encoding": "windows-1252",
-      "bytes": 159228,
-      "sha256": "a8f406d372a759e443018a6fc96dbd8b2aa54a572a04adae726f315d4ed58c84"
+      "bytes": 157720,
+      "sha256": "f15a8a1221aef4923b10fbcd5425a7e564c631c6230ff69c529fdf52139888e8"
     },
     {
       "key": "mitm",
